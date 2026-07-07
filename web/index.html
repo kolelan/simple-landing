@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сантехник Вячеслав — профессиональный ремонт и установка</title>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" />
+    <style>
+        /* ===== Базовые сбросы ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #1e293b;
+            background-color: #f8fafc;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== Шапка ===== */
+        header {
+            background: #0b2b4a;
+            color: #fff;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        }
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .logo i {
+            color: #60a5fa;
+            margin-right: 8px;
+        }
+        .logo span {
+            color: #60a5fa;
+        }
+        nav ul {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        nav a:hover {
+            color: #60a5fa;
+            border-bottom-color: #60a5fa;
+        }
+        .header-phone {
+            font-weight: 600;
+            background: #1e4a6b;
+            padding: 6px 16px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .header-phone:hover {
+            background: #2a5f84;
+        }
+        .header-phone i {
+            color: #60a5fa;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            background: linear-gradient(135deg, #0b2b4a 0%, #1a4b6d 100%);
+            color: #fff;
+            padding: 70px 0 80px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .hero h1 i {
+            color: #60a5fa;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+        .hero .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: #60a5fa;
+            color: #0b2b4a;
+        }
+        .btn-primary:hover {
+            background: #7fb8ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(96, 165, 250, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #60a5fa;
+        }
+        .btn-outline:hover {
+            background: rgba(96, 165, 250, 0.12);
+            transform: translateY(-3px);
+        }
+        .hero-stats {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            opacity: 0.85;
+            font-size: 1.1rem;
+        }
+        .hero-stats i {
+            margin-right: 6px;
+            color: #60a5fa;
+        }
+
+        /* ===== Секции общие ===== */
+        section {
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #0b2b4a;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #475569;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+        .section-title i {
+            color: #60a5fa;
+            margin-right: 10px;
+        }
+
+        /* ===== Услуги ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        }
+        .service-card i {
+            font-size: 2.8rem;
+            color: #60a5fa;
+            margin-bottom: 16px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* ===== О мастере / преимущества ===== */
+        .about-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        }
+        .about-img {
+            flex: 0 0 200px;
+            text-align: center;
+        }
+        .about-img i {
+            font-size: 8rem;
+            color: #60a5fa;
+            background: #e8f0fe;
+            padding: 20px;
+            border-radius: 50%;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h2 {
+            font-size: 2rem;
+            color: #0b2b4a;
+            margin-bottom: 12px;
+        }
+        .about-text p {
+            color: #334155;
+            margin-bottom: 20px;
+        }
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .benefit-item i {
+            color: #60a5fa;
+            font-size: 1.2rem;
+        }
+
+        /* ===== Отзывы ===== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .review-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            border-left: 6px solid #60a5fa;
+        }
+        .review-card .stars {
+            color: #fbbf24;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .review-card p {
+            font-style: italic;
+            color: #1e293b;
+            margin: 8px 0;
+        }
+        .review-card .author {
+            font-weight: 600;
+            color: #0b2b4a;
+            margin-top: 8px;
+        }
+
+        /* ===== Контакты ===== */
+        .contact-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        }
+        .contact-info {
+            flex: 1;
+            min-width: 240px;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #0b2b4a;
+            margin-bottom: 16px;
+        }
+        .contact-info p {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.05rem;
+        }
+        .contact-info i {
+            width: 28px;
+            color: #60a5fa;
+            font-size: 1.3rem;
+        }
+        .contact-info .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+        .contact-info .social-links a {
+            font-size: 1.8rem;
+            color: #1e293b;
+            transition: color 0.2s;
+        }
+        .contact-info .social-links a:hover {
+            color: #60a5fa;
+        }
+        .contact-form {
+            flex: 1;
+            min-width: 240px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border 0.2s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form .btn {
+            width: 100%;
+            background: #0b2b4a;
+            color: #fff;
+            border: none;
+        }
+        .contact-form .btn:hover {
+            background: #1a4b6d;
+        }
+
+        /* ===== Подвал ===== */
+        footer {
+            background: #0b2b4a;
+            color: #b0c7da;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        footer a {
+            color: #60a5fa;
+        }
+
+        /* ===== Фиксированная кнопка "Позвонить" (мобилка) ===== */
+        .fixed-call {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #60a5fa;
+            color: #0b2b4a;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 6px 24px rgba(96, 165, 250, 0.5);
+            z-index: 1000;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        .fixed-call:hover {
+            transform: scale(1.05);
+        }
+        .fixed-call i {
+            font-size: 1.3rem;
+        }
+
+        /* ===== Адаптивность ===== */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            nav ul {
+                justify-content: center;
+                gap: 14px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .hero-stats {
+                gap: 24px;
+                font-size: 0.95rem;
+            }
+            .about-wrap {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px;
+            }
+            .about-img i {
+                font-size: 5rem;
+            }
+            .benefits {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-wrap {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .fixed-call {
+                display: flex;
+            }
+            .header-phone {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+            .service-card {
+                padding: 20px 16px;
+            }
+        }
+
+        /* Анимация для появления */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.7s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Шапка ===== -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-wrench"></i> Сантех<span>Вячеслав</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#about">О мастере</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+79168171748" class="header-phone">
+                <i class="fas fa-phone-alt"></i> +7 (916) 817-17-48
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="container">
+            <h1><i class="fas fa-wrench"></i> Сантехник Вячеслав</h1>
+            <p>Профессиональный ремонт, установка и обслуживание сантехники <br />с выездом по городу и области</p>
+            <div class="btn-group">
+                <a href="#contacts" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Заказать звонок</a>
+                <a href="#services" class="btn btn-outline"><i class="fas fa-list"></i> Наши услуги</a>
+            </div>
+            <div class="hero-stats">
+                <span><i class="fas fa-check-circle"></i> 12+ лет опыта</span>
+                <span><i class="fas fa-user-check"></i> 850+ довольных клиентов</span>
+                <span><i class="fas fa-clock"></i> Выезд за 30 минут</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Услуги ===== -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title fade-in"><i class="fas fa-tools"></i> Мои услуги</h2>
+            <p class="section-subtitle fade-in">Работаю с любыми видами сантехники — от смесителей до котлов</p>
+            <div class="services-grid">
+                <div class="service-card fade-in delay-1">
+                    <i class="fas fa-faucet"></i>
+                    <h3>Установка смесителей</h3>
+                    <p>Кухонные, ванные, термостатические — любой сложности</p>
+                </div>
+                <div class="service-card fade-in delay-2">
+                    <i class="fas fa-toilet"></i>
+                    <h3>Ремонт унитазов</h3>
+                    <p>Замена бачка, арматуры, устранение протечек</p>
+                </div>
+                <div class="service-card fade-in delay-3">
+                    <i class="fas fa-water"></i>
+                    <h3>Устранение засоров</h3>
+                    <p>Гидродинамическая прочистка, удаление пробок</p>
+                </div>
+                <div class="service-card fade-in delay-4">
+                    <i class="fas fa-shower"></i>
+                    <h3>Монтаж душевых</h3>
+                    <p>Кабины, боксы, лотки, гидробоксы</p>
+                </div>
+                <div class="service-card fade-in delay-1">
+                    <img width="48" height="48" src="https://img.icons8.ru/color/48/cracked-pipe.png" alt="cracked-pipe"/>
+                    <h3>Замена труб</h3>
+                    <p>Металлопластик, полипропилен, замена стояков</p>
+                </div>
+                <div class="service-card fade-in delay-2">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>Ремонт бойлеров</h3>
+                    <p>Диагностика, замена ТЭНов, анодов, протечек</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== О мастере ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-wrap fade-in">
+                <div class="about-img">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="about-text">
+                    <h2>Вячеслав Водопьянов <br /><span style="font-size:1rem;color:#60a5fa;">мастер-сантехник 1-й категории</span></h2>
+                    <p>
+                        Занимаюсь сантехническими работами более 12 лет. Выезжаю на объекты любой сложности —
+                        от замены крана до полной разводки труб в квартире или доме. Работаю аккуратно, соблюдаю
+                        сроки, даю гарантию на все виды работ.
+                    </p>
+                    <div class="benefits">
+                        <div class="benefit-item"><i class="fas fa-shield-alt"></i> Гарантия 1 год</div>
+                        <div class="benefit-item"><i class="fas fa-clock"></i> Выезд до 30 мин</div>
+                        <div class="benefit-item"><i class="fas fa-ruble-sign"></i> Фиксированные цены</div>
+                        <div class="benefit-item"><i class="fas fa-file-signature"></i> Договор и чек</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Отзывы ===== -->
+    <section id="reviews" style="background:#f1f5f9;">
+        <div class="container">
+            <h2 class="section-title fade-in"><i class="fas fa-star"></i> Отзывы клиентов</h2>
+            <p class="section-subtitle fade-in">Реальное мнение людей, которым я уже помог</p>
+            <div class="reviews-grid">
+                <div class="review-card fade-in delay-1">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>«Вячеслав заменил смеситель на кухне и починил слив в ванной. Всё быстро и качественно. Приехал вовремя, даже мусор убрал. Рекомендую!»</p>
+                    <div class="author">— Елена, Московский район</div>
+                </div>
+                <div class="review-card fade-in delay-2">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>«Делали полную замену труб в старой хрущёвке. Работали два дня, всё аккуратно, без шума и пыли. Цена договорная, без сюрпризов. Спасибо!»</p>
+                    <div class="author">— Дмитрий, Автозаводский район</div>
+                </div>
+                <div class="review-card fade-in delay-3">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>«Помог с установкой бойлера и душевой кабины. Всё работает идеально. Вячеслав дал понятные рекомендации по эксплуатации. Обязательно обратимся ещё.»</p>
+                    <div class="author">— Ольга, Приокский район</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title fade-in"><i class="fas fa-address-card"></i> Свяжитесь со мной</h2>
+            <p class="section-subtitle fade-in">Напишите или позвоните — отвечу на все вопросы</p>
+            <div class="contact-wrap fade-in">
+                <div class="contact-info">
+                    <h3><i class="fas fa-phone-alt" style="color:#60a5fa;"></i> Контакты</h3>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+79168171748">+7 (916) 817-17-48</a></p>
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/79001234567">WhatsApp</a></p>
+                    <p><i class="fab fa-telegram-plane"></i> <a href="https://t.me/sanmaster">Telegram</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:sanmaster@mail.ru">sanmaster@mail.ru</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Ленина, 15</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="margin-bottom:16px;">Бесплатная консультация</h3>
+                    <form id="callbackForm" onsubmit="event.preventDefault(); alert('Спасибо! Я свяжусь с вами в ближайшее время.');">
+                        <input type="text" placeholder="Ваше имя" required />
+                        <input type="tel" placeholder="Телефон или e-mail" required />
+                        <textarea placeholder="Опишите проблему (по желанию)"></textarea>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Подвал ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Сантехник Вячеслав — Все права защищены</p>
+            <p style="font-size:0.85rem;">Разработано в качестве сайта-визитки</p>
+        </div>
+    </footer>
+
+    <!-- ===== Фиксированная кнопка вызова (мобильные) ===== -->
+    <a href="tel:+79168171748" class="fixed-call">
+        <i class="fas fa-phone-alt"></i> Позвонить
+    </a>
+
+    <!-- ===== Скрипт для плавного появления ===== -->
+    <script>
+        // Добавляем класс 'fade-in' при прокрутке (Intersection Observer)
+        const faders = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.2 });
+
+        faders.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            observer.observe(el);
+        });
+
+        // Плавная навигация по якорям
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
