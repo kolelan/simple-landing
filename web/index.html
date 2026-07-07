@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Сантехник Вячеслав — профессиональный ремонт и установка</title>
-    <!-- Font Awesome для иконок -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Инсталляции Вячеслава — установка и ремонт премиальной сантехники</title>
+    <!-- Font Awesome через jsDelivr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" />
     <style>
-        /* ===== Базовые сбросы ===== */
+        /* ===== Базовые стили (без изменений) ===== */
         * {
             margin: 0;
             padding: 0;
@@ -114,7 +115,7 @@
         .hero p {
             font-size: 1.3rem;
             opacity: 0.9;
-            max-width: 650px;
+            max-width: 700px;
             margin: 0 auto 30px;
         }
         .hero .btn-group {
@@ -165,7 +166,7 @@
             color: #60a5fa;
         }
 
-        /* ===== Секции общие ===== */
+        /* ===== Секции ===== */
         section {
             padding: 60px 0;
         }
@@ -221,7 +222,7 @@
             font-size: 0.95rem;
         }
 
-        /* ===== О мастере / преимущества ===== */
+        /* ===== О мастере ===== */
         .about-wrap {
             display: flex;
             flex-wrap: wrap;
@@ -399,7 +400,7 @@
             color: #60a5fa;
         }
 
-        /* ===== Фиксированная кнопка "Позвонить" (мобилка) ===== */
+        /* ===== Фиксированная кнопка ===== */
         .fixed-call {
             display: none;
             position: fixed;
@@ -485,7 +486,7 @@
             }
         }
 
-        /* Анимация для появления */
+        /* ===== Анимации ===== */
         .fade-in {
             opacity: 0;
             transform: translateY(20px);
@@ -497,225 +498,219 @@
                 transform: translateY(0);
             }
         }
-        .delay-1 {
-            animation-delay: 0.1s;
-        }
-        .delay-2 {
-            animation-delay: 0.2s;
-        }
-        .delay-3 {
-            animation-delay: 0.3s;
-        }
-        .delay-4 {
-            animation-delay: 0.4s;
-        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
     </style>
 </head>
 <body>
 
-    <!-- ===== Шапка ===== -->
-    <header>
-        <div class="container">
-            <div class="logo">
-                <i class="fas fa-wrench"></i> Сантех<span>Вячеслав</span>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#services">Услуги</a></li>
-                    <li><a href="#about">О мастере</a></li>
-                    <li><a href="#reviews">Отзывы</a></li>
-                    <li><a href="#contacts">Контакты</a></li>
-                </ul>
-            </nav>
-            <a href="tel:+79168171748" class="header-phone">
-                <i class="fas fa-phone-alt"></i> +7 (916) 817-17-48
-            </a>
+<!-- ===== Шапка ===== -->
+<header>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-wrench"></i> Сантехник <span>Вячеслав</span>
         </div>
-    </header>
+        <nav>
+            <ul>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#about">О мастере</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <a href="tel:+79168171748" class="header-phone">
+            <i class="fas fa-phone-alt"></i> +7 (916) 817-17-48
+        </a>
+    </div>
+</header>
 
-    <!-- ===== Hero ===== -->
-    <section class="hero">
-        <div class="container">
-            <h1><i class="fas fa-wrench"></i> Сантехник Вячеслав</h1>
-            <p>Профессиональный ремонт, установка и обслуживание сантехники <br />с выездом по городу и области</p>
-            <div class="btn-group">
-                <a href="#contacts" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Заказать звонок</a>
-                <a href="#services" class="btn btn-outline"><i class="fas fa-list"></i> Наши услуги</a>
-            </div>
-            <div class="hero-stats">
-                <span><i class="fas fa-check-circle"></i> 12+ лет опыта</span>
-                <span><i class="fas fa-user-check"></i> 850+ довольных клиентов</span>
-                <span><i class="fas fa-clock"></i> Выезд за 30 минут</span>
-            </div>
+<!-- ===== Hero ===== -->
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-wrench"></i> Вячеслав Водопьянов</h1>
+        <p>Установка и ремонт <strong>инсталляций</strong> для унитазов премиум-брендов<br />TOTO, Geberit, Villeroy &amp; Boch, Duravit и другие</p>
+        <div class="btn-group">
+            <a href="#contacts" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Заказать выезд</a>
+            <a href="#services" class="btn btn-outline"><i class="fas fa-list"></i> Все услуги</a>
         </div>
-    </section>
-
-    <!-- ===== Услуги ===== -->
-    <section id="services">
-        <div class="container">
-            <h2 class="section-title fade-in"><i class="fas fa-tools"></i> Мои услуги</h2>
-            <p class="section-subtitle fade-in">Работаю с любыми видами сантехники — от смесителей до котлов</p>
-            <div class="services-grid">
-                <div class="service-card fade-in delay-1">
-                    <i class="fas fa-faucet"></i>
-                    <h3>Установка смесителей</h3>
-                    <p>Кухонные, ванные, термостатические — любой сложности</p>
-                </div>
-                <div class="service-card fade-in delay-2">
-                    <i class="fas fa-toilet"></i>
-                    <h3>Ремонт унитазов</h3>
-                    <p>Замена бачка, арматуры, устранение протечек</p>
-                </div>
-                <div class="service-card fade-in delay-3">
-                    <i class="fas fa-water"></i>
-                    <h3>Устранение засоров</h3>
-                    <p>Гидродинамическая прочистка, удаление пробок</p>
-                </div>
-                <div class="service-card fade-in delay-4">
-                    <i class="fas fa-shower"></i>
-                    <h3>Монтаж душевых</h3>
-                    <p>Кабины, боксы, лотки, гидробоксы</p>
-                </div>
-                <div class="service-card fade-in delay-1">
-                    <img width="48" height="48" src="https://img.icons8.ru/color/48/cracked-pipe.png" alt="cracked-pipe"/>
-                    <h3>Замена труб</h3>
-                    <p>Металлопластик, полипропилен, замена стояков</p>
-                </div>
-                <div class="service-card fade-in delay-2">
-                    <i class="fas fa-thermometer-half"></i>
-                    <h3>Ремонт бойлеров</h3>
-                    <p>Диагностика, замена ТЭНов, анодов, протечек</p>
-                </div>
-            </div>
+        <div class="hero-stats">
+            <span><i class="fas fa-check-circle"></i> 15+ лет опыта</span>
+            <span><i class="fas fa-user-check"></i> 300+ довольных клиентов</span>
+            <span><i class="fas fa-clock"></i> Выезд за 1 час</span>
+            <span><i class="fas fa-gem"></i> Работа с элит-брендами</span>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== О мастере ===== -->
-    <section id="about">
-        <div class="container">
-            <div class="about-wrap fade-in">
-                <div class="about-img">
-                    <i class="fas fa-user-tie"></i>
-                </div>
-                <div class="about-text">
-                    <h2>Вячеслав Водопьянов <br /><span style="font-size:1rem;color:#60a5fa;">мастер-сантехник 1-й категории</span></h2>
-                    <p>
-                        Занимаюсь сантехническими работами более 12 лет. Выезжаю на объекты любой сложности —
-                        от замены крана до полной разводки труб в квартире или доме. Работаю аккуратно, соблюдаю
-                        сроки, даю гарантию на все виды работ.
-                    </p>
-                    <div class="benefits">
-                        <div class="benefit-item"><i class="fas fa-shield-alt"></i> Гарантия 1 год</div>
-                        <div class="benefit-item"><i class="fas fa-clock"></i> Выезд до 30 мин</div>
-                        <div class="benefit-item"><i class="fas fa-ruble-sign"></i> Фиксированные цены</div>
-                        <div class="benefit-item"><i class="fas fa-file-signature"></i> Договор и чек</div>
-                    </div>
-                </div>
+<!-- ===== Услуги ===== -->
+<section id="services">
+    <div class="container">
+        <h2 class="section-title fade-in"><i class="fas fa-tools"></i> Мои услуги</h2>
+        <p class="section-subtitle fade-in">Специализация — инсталляции и скрытый монтаж для дорогой сантехники</p>
+        <div class="services-grid">
+            <div class="service-card fade-in delay-1">
+                <i class="fas fa-arrows-alt-h"></i>
+                <h3>Установка инсталляций</h3>
+                <p>Монтаж систем для подвесных унитазов, скрытый монтаж бачка</p>
+            </div>
+            <div class="service-card fade-in delay-2">
+                <i class="fas fa-toilet"></i>
+                <h3>Монтаж подвесных унитазов</h3>
+                <p>Любые бренды — TOTO, Geberit, Villeroy &amp; Boch, Duravit</p>
+            </div>
+            <div class="service-card fade-in delay-3">
+                <i class="fas fa-screwdriver"></i>
+                <h3>Ремонт инсталляций</h3>
+                <p>Замена арматуры, устранение протечек, обслуживание</p>
+            </div>
+            <div class="service-card fade-in delay-4">
+                <i class="fas fa-shower"></i>
+                <h3>Скрытый монтаж сантехники</h3>
+                <p>Смесители, душевые стойки, трапы — всё в стене</p>
+            </div>
+            <div class="service-card fade-in delay-1">
+                <img width="48" height="48" src="https://img.icons8.ru/color/48/cracked-pipe.png" alt="cracked-pipe"/>
+                <h3>Замена стояков и труб</h3>
+                <p>Металлопластик, полипропилен, подводка к инсталляциям</p>
+            </div>
+            <div class="service-card fade-in delay-2">
+                <i class="fas fa-water"></i>
+                <h3>Диагностика и обслуживание</h3>
+                <p>Проверка герметичности, настройка, продление срока службы</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== Отзывы ===== -->
-    <section id="reviews" style="background:#f1f5f9;">
-        <div class="container">
-            <h2 class="section-title fade-in"><i class="fas fa-star"></i> Отзывы клиентов</h2>
-            <p class="section-subtitle fade-in">Реальное мнение людей, которым я уже помог</p>
-            <div class="reviews-grid">
-                <div class="review-card fade-in delay-1">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p>«Вячеслав заменил смеситель на кухне и починил слив в ванной. Всё быстро и качественно. Приехал вовремя, даже мусор убрал. Рекомендую!»</p>
-                    <div class="author">— Елена, Московский район</div>
-                </div>
-                <div class="review-card fade-in delay-2">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p>«Делали полную замену труб в старой хрущёвке. Работали два дня, всё аккуратно, без шума и пыли. Цена договорная, без сюрпризов. Спасибо!»</p>
-                    <div class="author">— Дмитрий, Автозаводский район</div>
-                </div>
-                <div class="review-card fade-in delay-3">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p>«Помог с установкой бойлера и душевой кабины. Всё работает идеально. Вячеслав дал понятные рекомендации по эксплуатации. Обязательно обратимся ещё.»</p>
-                    <div class="author">— Ольга, Приокский район</div>
+<!-- ===== О мастере ===== -->
+<section id="about">
+    <div class="container">
+        <div class="about-wrap fade-in">
+            <div class="about-img">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="about-text">
+                <h2>Вячеслав Водопьянов <br /><span style="font-size:1rem;color:#60a5fa;">эксперт по инсталляциям и премиум-сантехнике</span></h2>
+                <p>
+                    Более 15 лет работаю с сантехникой премиум-класса. Специализируюсь на <strong>установке и ремонте инсталляций</strong> для подвесных унитазов.
+                    Работаю с брендами: <strong>TOTO, Geberit, Villeroy &amp; Boch, Duravit, Laufen, Cersanit</strong> и другими.
+                    Выполняю скрытый монтаж, замену арматуры, диагностику сложных систем.
+                    Дорожу качеством, даю гарантию на все работы.
+                </p>
+                <div class="benefits">
+                    <div class="benefit-item"><i class="fas fa-shield-alt"></i> Гарантия 2 года</div>
+                    <div class="benefit-item"><i class="fas fa-crown"></i> Работа с элит-брендами</div>
+                    <div class="benefit-item"><i class="fas fa-file-signature"></i> Договор и чек</div>
+                    <div class="benefit-item"><i class="fas fa-clock"></i> Выезд в день заявки</div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== Контакты ===== -->
-    <section id="contacts">
-        <div class="container">
-            <h2 class="section-title fade-in"><i class="fas fa-address-card"></i> Свяжитесь со мной</h2>
-            <p class="section-subtitle fade-in">Напишите или позвоните — отвечу на все вопросы</p>
-            <div class="contact-wrap fade-in">
-                <div class="contact-info">
-                    <h3><i class="fas fa-phone-alt" style="color:#60a5fa;"></i> Контакты</h3>
-                    <p><i class="fas fa-phone"></i> <a href="tel:+79168171748">+7 (916) 817-17-48</a></p>
-                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/79001234567">WhatsApp</a></p>
-                    <p><i class="fab fa-telegram-plane"></i> <a href="https://t.me/sanmaster">Telegram</a></p>
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:sanmaster@mail.ru">sanmaster@mail.ru</a></p>
-                    <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Ленина, 15</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-vk"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <h3 style="margin-bottom:16px;">Бесплатная консультация</h3>
-                    <form id="callbackForm" onsubmit="event.preventDefault(); alert('Спасибо! Я свяжусь с вами в ближайшее время.');">
-                        <input type="text" placeholder="Ваше имя" required />
-                        <input type="tel" placeholder="Телефон или e-mail" required />
-                        <textarea placeholder="Опишите проблему (по желанию)"></textarea>
-                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
-                    </form>
-                </div>
+<!-- ===== Отзывы ===== -->
+<section id="reviews" style="background:#f1f5f9;">
+    <div class="container">
+        <h2 class="section-title fade-in"><i class="fas fa-star"></i> Отзывы</h2>
+        <p class="section-subtitle fade-in">Клиенты ценят качество и внимание к деталям</p>
+        <div class="reviews-grid">
+            <div class="review-card fade-in delay-1">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«Вячеслав установил инсталляцию TOTO в нашей новой квартире. Всё сделано идеально, скрытый монтаж — настоящее искусство. Рекомендую!»</p>
+                <div class="author">— Екатерина, ЖК «Небо»</div>
+            </div>
+            <div class="review-card fade-in delay-2">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«Ремонт инсталляции Geberit — приехал через час, быстро нашёл проблему, заменил арматуру. Теперь унитаз работает тихо и надёжно.»</p>
+                <div class="author">— Андрей, ул. Пушкина</div>
+            </div>
+            <div class="review-card fade-in delay-3">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«Доверили Вячеславу полную замену сантехники в доме — от разводки труб до установки инсталляций Villeroy & Boch. Всё сделано на совесть.»</p>
+                <div class="author">— Ольга, коттеджный посёлок «Лесной»</div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ===== Подвал ===== -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Сантехник Вячеслав — Все права защищены</p>
-            <p style="font-size:0.85rem;">Разработано в качестве сайта-визитки</p>
+<!-- ===== Контакты ===== -->
+<section id="contacts">
+    <div class="container">
+        <h2 class="section-title fade-in"><i class="fas fa-address-card"></i> Свяжитесь со мной</h2>
+        <p class="section-subtitle fade-in">Обсудим ваш проект, подберём идеальное решение</p>
+        <div class="contact-wrap fade-in">
+            <div class="contact-info">
+                <h3><i class="fas fa-phone-alt" style="color:#60a5fa;"></i> Контакты</h3>
+                <p><i class="fas fa-phone"></i> <a href="tel:+79168171748">+7 (916) 817-17-48</a></p>
+                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/79168171748">WhatsApp</a></p>
+                <p><i class="fab fa-telegram-plane"></i> <a href="https://t.me/vyacheslav_san">Telegram</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:vyacheslav@san.ru">vyacheslav@san.ru</a></p>
+                <p><i class="fas fa-map-marker-alt"></i> г. Москва, м. Китай-город</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom:16px;">Бесплатная консультация</h3>
+                <form onsubmit="event.preventDefault(); alert('Спасибо! Вячеслав свяжется с вами в ближайшее время.');">
+                    <input type="text" placeholder="Ваше имя" required />
+                    <input type="tel" placeholder="Телефон или e-mail" required />
+                    <textarea placeholder="Опишите задачу (модель, бренд, сложность)"></textarea>
+                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+                </form>
+            </div>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <!-- ===== Фиксированная кнопка вызова (мобильные) ===== -->
-    <a href="tel:+79168171748" class="fixed-call">
-        <i class="fas fa-phone-alt"></i> Позвонить
-    </a>
+<!-- ===== Подвал ===== -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Инсталляции Вячеслава — все права защищены</p>
+        <p style="font-size:0.85rem;">Установка и ремонт инсталляций для унитазов премиум-класса</p>
+    </div>
+</footer>
 
-    <!-- ===== Скрипт для плавного появления ===== -->
-    <script>
-        // Добавляем класс 'fade-in' при прокрутке (Intersection Observer)
-        const faders = document.querySelectorAll('.fade-in');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.2 });
+<!-- ===== Фиксированная кнопка ===== -->
+<a href="tel:+79168171748" class="fixed-call">
+    <i class="fas fa-phone-alt"></i> Позвонить
+</a>
 
-        faders.forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-            observer.observe(el);
+<!-- ===== Скрипты ===== -->
+<script>
+    // Плавное появление блоков
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
         });
+    }, { threshold: 0.2 });
 
-        // Плавная навигация по якорям
-        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
+    faders.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+        observer.observe(el);
+    });
+
+    // Плавная навигация по якорям
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
-    </script>
+    });
+</script>
 
 </body>
 </html>
